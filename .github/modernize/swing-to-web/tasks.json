@@ -1,0 +1,251 @@
+{
+  "tasks": [
+    {
+      "id": "001-refactor-database-layer",
+      "type": "transform",
+      "description": "Refactor Database Layer - JDBC to JPA/Hibernate ORM",
+      "requirements": "Replace all direct JDBC connections with JPA/Hibernate ORM. Create entity classes for Criminal, User, Case, Officer, and other domain models. Remove raw SQL queries and implement JpaRepository interfaces for data access. Configure environment-based database connections with Spring Boot properties (application.properties/yml).",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "002-create-spring-boot-project",
+      "type": "transform",
+      "description": "Create Spring Boot REST API Project Structure",
+      "requirements": "Create new Spring Boot project with Maven. Set up base package structure following standard Spring layers: controller, service, repository, domain/entity, dto, config, security. Configure Spring Data JPA, Spring Web, and Spring Security dependencies. Set up application properties with profiles for dev/test/prod environments.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "003-extract-business-logic",
+      "type": "transform",
+      "description": "Extract Business Logic from Swing GUI Classes",
+      "requirements": "Analyze AdminPage.java, OperatorPage.java, and LogIn.java to identify business logic. Extract business logic into service classes (CriminalService, UserService, CaseService, etc.). Remove all UI-related code from business logic. Create domain transfer objects (DTOs) for API communication. Ensure each service class has single responsibility.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "004-implement-authentication-security",
+      "type": "transform",
+      "description": "Implement Authentication & Security Framework",
+      "requirements": "Implement Spring Security with JWT token-based authentication or OAuth2. Create authentication endpoints (login, logout, refresh token). Implement password hashing using bcrypt. Set up role-based access control (RBAC) for Admin and Operator roles. Create custom UserDetailsService to load user credentials from database. Implement JWT token validation and authorization filters. Add @PreAuthorize annotations to protect endpoints.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "005-create-rest-api-endpoints",
+      "type": "transform",
+      "description": "Create REST API Endpoints for All Business Operations",
+      "requirements": "Create REST controllers for Criminal, User/Officer, Case, and Reports management. Implement CRUD endpoints with proper HTTP methods (GET, POST, PUT, DELETE). Use DTOs for request/response payloads. Implement proper HTTP status codes and error handling. Add input validation using @Valid and custom validators. Implement pagination, filtering, and sorting for list endpoints. Follow RESTful naming conventions.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "006-configure-environment-properties",
+      "type": "transform",
+      "description": "Configure Environment-Based Database Connections",
+      "requirements": "Remove hardcoded database credentials from code. Implement environment-specific properties files (application.properties, application-dev.properties, application-prod.properties). Use Spring Boot externalized configuration for database URL, username, password. Implement DataSource configuration with connection pooling (HikariCP). Support MySQL and PostgreSQL databases through configuration. Add database connection validation on startup.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "007-setup-api-documentation",
+      "type": "transform",
+      "description": "Set Up API Documentation with Swagger/OpenAPI",
+      "requirements": "Add Springdoc OpenAPI dependency to project. Configure Swagger UI endpoint. Document all REST endpoints with @Operation, @Parameter, @ApiResponse annotations. Document request/response schemas with @Schema annotation. Set up API title, version, description, and contact information. Generate OpenAPI 3.0 specification. Make Swagger UI accessible at /swagger-ui.html endpoint.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "008-implement-integration-tests",
+      "type": "transform",
+      "description": "Implement Integration Tests for API Endpoints",
+      "requirements": "Create integration tests using Spring Boot Test framework. Test all critical API endpoints with various scenarios (happy path, error cases, validation failures). Use @SpringBootTest and TestRestTemplate for testing. Mock or use embedded database for testing. Test authentication flows and role-based access control. Achieve minimum 70% code coverage for business logic and API layers.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "009-create-react-frontend",
+      "type": "transform",
+      "description": "Create Modern React Web Frontend",
+      "requirements": "Create new React project with Vite or Create React App. Build component-based architecture with reusable components. Implement login page with JWT token handling. Create dashboard/home page. Implement Criminal management interface (list, create, edit, delete). Implement User/Officer management interface. Implement Case management interface. Implement reports/analytics views. Use Axios for API communication. Implement proper error handling and user feedback. Add responsive design with CSS3 or Tailwind CSS.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "010-configure-cors-api-integration",
+      "type": "transform",
+      "description": "Configure CORS and Frontend-Backend Integration",
+      "requirements": "Configure Spring Security to allow CORS requests from React frontend. Implement CorsConfigurationSource bean. Set up proper CORS headers (Access-Control-Allow-Origin, etc.). Configure frontend to use correct API base URL based on environment (dev/prod). Implement API interceptor for automatic JWT token injection in requests. Handle 401/403 responses with automatic logout and redirect to login.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "011-remove-swing-awt-dependencies",
+      "type": "transform",
+      "description": "Remove All Swing/AWT Dependencies",
+      "requirements": "Remove javax.swing, java.awt, and related GUI libraries from project dependencies. Delete all Swing GUI classes (AdminPage.java, OperatorPage.java, LogIn.java forms). Remove any GUI-related code from utilities and helpers. Clean up pom.xml to remove unnecessary GUI dependencies. Update build configuration to exclude Swing resources. Verify no GUI code remains in codebase through code review.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "012-containerize-application",
+      "type": "containerization",
+      "description": "Containerize Spring Boot Backend with Docker",
+      "requirements": "Create Dockerfile for Spring Boot application with multi-stage builds. Use official OpenJDK image as base. Optimize image size and build time. Expose port 8080 for API. Create docker-compose file for local development (backend + database). Add .dockerignore file. Test containerized application locally. Push image to container registry.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "013-setup-azure-deployment",
+      "type": "deployment",
+      "description": "Deploy Application to Azure",
+      "requirements": "Create Azure App Service for Spring Boot backend. Create Azure Database for MySQL/PostgreSQL. Set up Azure Container Registry for Docker images. Configure managed identity for secure database connections. Set up environment variables and application settings in Azure. Configure HTTPS/SSL certificates. Set up Application Insights for monitoring. Configure auto-scaling based on CPU/memory metrics. Create Azure deployment pipeline with CI/CD.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "014-migrate-data",
+      "type": "transform",
+      "description": "Migrate Existing Database Data",
+      "requirements": "Create data migration scripts to export data from existing database schema. Transform data to match new JPA entity structure. Create SQL scripts for data import to production database. Implement data validation checks to ensure data integrity. Test migration process in staging environment. Create rollback scripts in case of migration failure. Execute data migration with minimal downtime.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "015-setup-monitoring-logging",
+      "type": "transform",
+      "description": "Set Up Monitoring, Logging, and Error Handling",
+      "requirements": "Implement centralized logging with SLF4J and Logback. Configure log levels for different environments. Add distributed tracing with Spring Cloud Sleuth. Integrate with Azure Monitor and Application Insights. Implement comprehensive error handling with custom exception classes. Create error response DTOs with proper status codes and messages. Add request/response logging for debugging. Set up alerts for critical errors.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "016-performance-testing-optimization",
+      "type": "transform",
+      "description": "Perform Performance Testing and Optimization",
+      "requirements": "Set up JMeter or LoadRunner for performance testing. Create test scenarios matching real-world usage patterns. Test API endpoints under load (concurrent users, data volume). Implement query optimization and database indexing. Add caching strategies where appropriate. Optimize image and asset delivery for frontend. Monitor response times and throughput. Achieve target performance metrics (API response time < 500ms, throughput > 100 req/sec).",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "017-security-hardening",
+      "type": "transform",
+      "description": "Implement Security Hardening and Compliance",
+      "requirements": "Perform OWASP Top 10 vulnerability assessment. Implement input validation and output encoding to prevent injection attacks. Add CSRF protection. Implement rate limiting and throttling. Set up security headers (X-Frame-Options, X-Content-Type-Options, etc.). Implement audit logging for sensitive operations. Perform penetration testing. Implement API key management for external services. Ensure PII data encryption at rest and in transit.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "018-user-acceptance-testing",
+      "type": "transform",
+      "description": "Conduct User Acceptance Testing (UAT)",
+      "requirements": "Create UAT test plan covering all business scenarios. Prepare test data sets. Conduct functional testing of all features. Test user workflows end-to-end. Verify performance with real-world data volume. Collect feedback from stakeholders and end users. Document issues and resolve them. Sign-off from business team before production deployment. Create user documentation and training materials.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "019-documentation-knowledge-transfer",
+      "type": "transform",
+      "description": "Create Comprehensive Documentation and Knowledge Transfer",
+      "requirements": "Create API documentation (beyond Swagger). Document database schema and ER diagrams. Create architecture decision records (ADRs). Document deployment procedures and troubleshooting guides. Create user manual for the web application. Document security procedures and incident response. Create developer guide for future maintenance. Conduct knowledge transfer sessions with development and operations teams.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "id": "020-production-go-live",
+      "type": "deployment",
+      "description": "Production Deployment and Go-Live",
+      "requirements": "Execute production deployment plan. Perform final smoke testing. Monitor system performance and error rates. Set up on-call support rotation. Execute cutover from legacy Swing application. Configure backups and disaster recovery. Perform production validation and sanity checks. Monitor for 48-72 hours post-deployment. Prepare rollback plan if needed. Celebrate successful go-live.",
+      "environmentConfiguration": null,
+      "skills": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    }
+  ],
+  "metadata": {
+    "language": "java",
+    "planName": "Criminal Management System - Swing to Web Modernization",
+    "projectName": "Criminal-Management-System",
+    "createdAt": "2026-05-29T00:00:00Z",
+    "version": "1.0"
+  }
+}
