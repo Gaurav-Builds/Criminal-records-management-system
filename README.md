@@ -1,155 +1,232 @@
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/Images/BannerNew.png" />
+<div align="center">
 
-## Abstract
-<p>
-  Criminal record generally contains personal information about particular person
-along with photograph. To identify any Criminal we need some identification
-regarding person. We are developing this software to make this process easier
-than the traditional storage systems. In the modern era when everything is
-computerized, a Criminal Management system is very much in need so as to store
-data of dangerous criminals. 
-</p>
+<img src="./Images/BannerNew.png" alt="Criminal Records Management System Banner" width="100%" />
 
-## Introduction
-### Purpose of this project
-<p>
-  The main purpose of our project is automating the traditional way of storing criminal records.
-Here, we could add, update and delete criminal records. We could also add, update and delete
-FIR details which are being filed down manually traditionally. We store all the data into a
-database from where we could use it further. Thus this project provides a very user friendly
-interface for the officials to store and manage the criminal records. 
-</p>
+# ⚖️ Criminal Records Management System
 
-### Project Objective
-<p>
-  This project intends to provide an effective way for storing, retrieving and managing criminal
-records. It also aims at providing a user friendly interface for effortless interaction with the
-user. 
-</p>
+### Role-Based Law Enforcement Record & FIR Management Platform (Spring Boot + React + Java Swing + MySQL)
 
-### Project Scope
-<p>
-  This project is confined to storing, retrieving and managing criminal records. In further
-developments of the project, we could integrate it with AI and make features such as face
-detections.
-</p>
+[![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2.6-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![React](https://img.shields.io/badge/React-18_+_Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![JWT](https://img.shields.io/badge/Security-Spring_Security_+_JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
+[![Docker](https://img.shields.io/badge/Docker-Compose_Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
-## UML Diagram
-For UML Digram Click -> <a href="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/UML%20Diagram/UML.pdf">UML Diagram</a>
+<br />
 
-## ER Diagram
-For ER Diagram Click -> <a href="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/ER%20Diagram/ER%20Diagram%20-%20Criminal%20Management%20System.png">ER Diagram</a>
+**[✨ Features](#-key-features)** · **[🏗️ Architecture](#%EF%B8%8F-system-architecture)** · **[📐 Diagrams](#-uml--er-diagrams)** · **[⚡ Quick Start](#-quick-start)** · **[📸 Screenshots](#-interface-screenshots)**
 
-## Technology Used
-### IDE:
-- ![Eclipse](https://img.shields.io/badge/Eclipse-2C2255?style=for-the-badge&logo=eclipse&logoColor=white)
-- ![VS Code](https://img.shields.io/badge/Visual_Studio_Code-0078D4?style=for-the-badge&logo=visual%20studio%20code&logoColor=white)
-- ![NetBeans IDE](https://img.shields.io/badge/NetBeansIDE-1B6AC6.svg?style=for-the-badge&logo=apache-netbeans-ide&logoColor=white)
+</div>
 
-### Language:
-- ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
+---
 
-### Frame-Work:
-- ![Gradle](https://img.shields.io/badge/gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white)
+## 📌 Overview
 
+The **Criminal Records Management System** digitalizes and streamlines traditional paper-based police record keeping. It enables authorized law enforcement officials to securely create, search, update, and manage **Criminal Profiles**, **First Information Reports (FIRs)**, and **Operator Accounts** backed by a relational **MySQL** database.
 
-### Database:
-- ![Database](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)
+This repository includes **two complete application stacks** sharing the same `CriminalApplication` MySQL schema:
 
-## Run Locally
+1. **🌐 Modern Full-Stack Web Application (`backend/` + `frontend/` + `docker-compose.yml`)**:
+   - **Spring Boot 3.2** REST API with **Spring Security + JWT authentication**, **Spring Data JPA**, validation, and interactive **Swagger / OpenAPI** documentation.
+   - **React 18 + Vite** web client powered by Axios.
+   - One-command containerized deployment via **Docker Compose** (`backend`, `frontend`, `mysql:8.0`).
+2. **🖥️ Classic Desktop GUI Application (`src/CriminalManagementSystem/`)**:
+   - Standalone **Java Swing + JDBC** desktop suite (`LogIn`, `AdminPage`, `OperatorPage`) with a one-click Windows launcher (`run-login.bat`).
 
-Clone the project
+---
 
-```bash
-  git clone https://github.com/Kumar-laxmi/Criminal-Management-System
+## ✨ Key Features
+
+| Module | Capabilities |
+| :--- | :--- |
+| **🔐 Role-Based Access Control** | Separate **Administrator** and **Operator** authentication flows with JWT-secured APIs (web) and role-checked login (desktop). |
+| **👤 Operator Management** *(Admin)* | Add, view, update, and remove law enforcement operator accounts. |
+| **📄 FIR Lifecycle Management** | Register new First Information Reports (FIRs), retrieve case records, update investigation details, and delete obsolete entries. |
+| **🗂️ Criminal Profile Management** | Store, search, update, and delete criminal dossiers linked relationally to FIR records (cascading consistency on updates/deletes). |
+| **📚 OpenAPI / Swagger Docs** | Auto-generated interactive REST API explorer via `springdoc-openapi` on the Spring Boot backend. |
+| **🐳 Dockerized Multi-Service Setup** | Pre-configured `docker-compose.yml` orchestrating MySQL 8.0, Spring Boot (`:8080`), and React (`:3000`). |
+
+### Role Permissions Matrix
+
+| Operation | Administrator | Operator |
+| :--- | :---: | :---: |
+| Manage Operators (Add / Update / View / Delete) | ✅ | ❌ |
+| Register / Update / Delete FIR Records | ✅ | ❌ |
+| Retrieve / Search FIR Records | ✅ | ✅ |
+| Update / Delete Criminal Records | ✅ | ❌ |
+| Retrieve / Search Criminal Records | ✅ | ✅ |
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TB
+    subgraph Clients
+        Web["React 18 + Vite Web UI\n(frontend/ :3000)"]
+        Desktop["Java Swing Desktop App\n(src/CriminalManagementSystem)"]
+    end
+
+    subgraph Backend["Spring Boot 3.2 REST API (backend/ :8080)"]
+        Sec["Spring Security + JWT Filter"]
+        Ctrl["Controllers\nAuth · Criminal · FIR · Operator"]
+        Svc["Service Layer + JPA Repositories"]
+        Sec --> Ctrl --> Svc
+    end
+
+    DB[("MySQL 8.0 Database\nCriminalApplication (:3306)")]
+
+    Web -->|"Axios + Bearer JWT"| Sec
+    Svc -->|"Spring Data JPA"| DB
+    Desktop -->|"JDBC (mysql-connector-java)"| DB
 ```
 
-Go to the project directory
+---
 
-```bash
-  cd Criminal-Management-System/src/CriminalManagementSystem
+## 📐 UML & ER Diagrams
+
+- **UML Diagram**: [📄 View UML Diagram (PDF)](./UML%20Diagram/UML.pdf)
+- **Entity-Relationship Diagram**: [🖼️ View Full ER Diagram](./ER%20Diagram/ER%20Diagram%20-%20Criminal%20Management%20System.png)
+
+<p align="center">
+  <img src="./ER%20Diagram/ER%20Diagram%20-%20Criminal%20Management%20System.png" alt="ER Diagram - Criminal Management System" width="85%" />
+</p>
+
+---
+
+## 📁 Project Structure
+
+```text
+Criminal-records-management-system/
+├── docker-compose.yml              # Multi-container orchestration (backend, frontend, MySQL 8)
+├── run-login.bat                   # One-click Windows compile & launch for Swing desktop app
+├── backend/                        # Spring Boot 3.2 + Spring Security + JWT + JPA
+│   ├── Dockerfile
+│   ├── pom.xml
+│   └── src/main/java/com/criminalmanagement/
+│       ├── config/                 # SecurityConfig, OpenApiConfig, DataSeeder, WebConfig
+│       ├── controller/             # AuthController, CriminalController, FirController, OperatorController
+│       ├── dto/                    # LoginRequest, JwtResponse
+│       ├── entity/                 # CriminalEntity, FirEntity, OperatorEntity, UserEntity
+│       ├── repository/             # Spring Data JPA repositories
+│       ├── security/               # JwtTokenProvider, JwtAuthenticationFilter, CustomUserDetailsService
+│       └── service/                # Business logic services
+├── frontend/                       # React 18 + Vite + Axios Web UI
+│   ├── package.json
+│   └── src/                        # App.jsx, Login.jsx, styles.css
+├── src/CriminalManagementSystem/   # Classic Java Swing + JDBC Desktop App
+│   ├── LogIn.java
+│   ├── AdminPage.java
+│   ├── OperatorPage.java
+│   └── SQLConnection.java
+├── ER Diagram/                     # Entity-Relationship diagram assets
+├── UML Diagram/                    # System UML documentation
+├── SCREEN-SHOTS/                   # Application UI screenshots
+└── REPORT/                         # Project report documentation
 ```
 
-Run the application
+---
+
+## ⚡ Quick Start
+
+### Option 1: Full-Stack Web App with Docker Compose (Recommended)
 
 ```bash
-  javac LogIn.java
+git clone https://github.com/Gaurav-Builds/Criminal-records-management-system.git
+cd Criminal-records-management-system
+
+docker compose up --build
 ```
 
+- **Frontend Web UI**: `http://localhost:3000`
+- **Backend REST API**: `http://localhost:8080`
+- **Swagger / OpenAPI Docs**: `http://localhost:8080/swagger-ui.html`
 
-## Demo Video
+### Option 2: Run Spring Boot + React Manually
 
+```bash
+# 1. Ensure MySQL 8 is running with database `CriminalApplication`
+# 2. Build & start the Spring Boot backend (also bundles frontend via Maven plugin)
+cd backend
+mvn spring-boot:run
 
-https://user-images.githubusercontent.com/76027425/173731936-10d650b4-9826-4423-8770-20aa98d64884.mp4
+# (Optional) Run React dev server separately in another terminal
+cd ../frontend
+npm install
+npm run dev
+```
 
+### Option 3: Classic Java Swing Desktop App
 
+1. Ensure MySQL is running locally with the `CriminalApplication` database configured in `src/CriminalManagementSystem/SQLConnection.java`.
+2. On Windows, simply run:
+   ```bat
+   run-login.bat
+   ```
+   Or compile & run manually:
+   ```bash
+   javac -d bin/classes src/CriminalManagementSystem/*.java
+   java -cp "bin/classes;mysql-connector-java-8.0.27/mysql-connector-java-8.0.27.jar" CriminalManagementSystem.LogIn
+   ```
 
-## Output Screen-Shots:
-When the application is executed then LogIn Screen pops-up prompting for authentication
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/LogIn.png" />
+> **Default Demo Admin Credentials:** Username `admin` · Password `admin123` *(change immediately in non-local environments).*
 
-There are two options to Log In <br/> Either as an Admin or as an Operator
-If we choose Administrator Radio-Button and give:
-Username:
+---
 
-    admin
+## 📸 Interface Screenshots
 
-Password: 
-   
-    admin123
+<details open>
+<summary><b>🔐 Authentication & Dashboards</b></summary>
 
-This will lead to Administrator Page
-And the Page would look like this 
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/Admin1.png" />
-###  NOTE: On clicking Home button you will be redirected to default admin page above
+<p align="center">
+  <img src="./SCREEN-SHOTS/LogIn.png" alt="Login Screen" width="48%" />
+  <img src="./SCREEN-SHOTS/Admin1.png" alt="Administrator Dashboard" width="48%" />
+</p>
+<p align="center">
+  <img src="./SCREEN-SHOTS/OperatorPage.png" alt="Operator Dashboard" width="48%" />
+  <img src="./SCREEN-SHOTS/RetrieveFIR_OPERATORPAGE.png" alt="Operator FIR Lookup" width="48%" />
+</p>
 
-An admin has full authority to make changes in FIR and Criminal Record as well as Operator Record
-- An Admin can Add, View, Delete and Update Operator record as well as FIR & Criminal Record.
-- There is only one admin and multiple operators can exist.
+</details>
 
-To add new Operator, Click **Add Operator**
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/OperatorAdd.png" />
+<details>
+<summary><b>📄 FIR & Criminal Record Operations</b></summary>
 
-To update existing Operator, Click **Update Operator**
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/OperatorUpdate.png" />
+<p align="center">
+  <img src="./SCREEN-SHOTS/RegisterFIR.png" alt="Register FIR" width="48%" />
+  <img src="./SCREEN-SHOTS/ViewFIR.png" alt="View FIR" width="48%" />
+</p>
+<p align="center">
+  <img src="./SCREEN-SHOTS/UpdateFIR.png" alt="Update FIR" width="48%" />
+  <img src="./SCREEN-SHOTS/DeleteFIR.png" alt="Delete FIR" width="48%" />
+</p>
+<p align="center">
+  <img src="./SCREEN-SHOTS/RetrieveCriminal.png" alt="Retrieve Criminal" width="48%" />
+  <img src="./SCREEN-SHOTS/UpdateCriminal.png" alt="Update Criminal" width="48%" />
+</p>
 
-To view existing Operator, Click **View Operator**
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/OperatorView.png" />
+</details>
 
-To delete existing Operator, Click **Delete Operator**
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/OperatorDelete.png" />
+<details>
+<summary><b>👤 Operator Management Screens</b></summary>
 
-To Enter/Register a new FIR, click **Register FIR**
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/RegisterFIR.png" />
+<p align="center">
+  <img src="./SCREEN-SHOTS/OperatorAdd.png" alt="Add Operator" width="48%" />
+  <img src="./SCREEN-SHOTS/OperatorView.png" alt="View Operator" width="48%" />
+</p>
+<p align="center">
+  <img src="./SCREEN-SHOTS/OperatorUpdate.png" alt="Update Operator" width="48%" />
+  <img src="./SCREEN-SHOTS/OperatorDelete.png" alt="Delete Operator" width="48%" />
+</p>
 
-To view/retreive a FIR, click **Retrieve FIR**
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/ViewFIR.png" />
+</details>
 
-To update existing FIR, click **Update FIR**
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/UpdateFIR.png" />
+---
 
-To delete exisiting FIR, click **Delete FIR**
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/DeleteFIR.png" />
+## 👤 Author
 
-#### ==> If Admin wants to access only the Criminal Data instead of the FIR Data, that is also possible
+**Gaurav Kumar** ([@Gaurav-Builds](https://github.com/Gaurav-Builds))
 
-To View/Retrieve Criminal Data, click **Retrieve Criminal**
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/RetrieveCriminal.png" />
-
-To Update existing Criminal Data, click **Update Criminal**
-#### NOTE: Any change in Criminal Data also effects FIR Details pertaining to the Criminal
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/UpdateCriminal.png" />
-
-To Delete existing Criminal Data, click **Delete Criminal**
-#### NOTE: Any change in Criminal Data also effects FIR Details pertaining to the Criminal
-##### CAUTION: This action will cause deletion of FIR pertaining to that particular Criminal
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/DeleteCriminal.png" />
-
-### If we Login into the application as an Operator then the UI would appear like this:
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/OperatorPage.png" />
-
-As an Operator, we can retrieve/view a FIR Information:
-<img src="https://github.com/Kumar-laxmi/Criminal-Management-System/blob/main/SCREEN-SHOTS/RetrieveFIR_OPERATORPAGE.png" />
-
-
-
+- 🌐 **Portfolio**: https://buildswithgaurav.vercel.app
+- 💻 **GitHub**: https://github.com/Gaurav-Builds
